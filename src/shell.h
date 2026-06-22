@@ -78,6 +78,9 @@ extern char nullstr[1];		/* null string */
 #define TRACE(param)	trace param
 #define TRACEV(param)	tracev param
 #else
+// #include <stdio.h>
+// #define TRACE(param)	printf param
+// #define TRACEV(param)	vprintf param
 #define TRACE(param)
 #define TRACEV(param)
 #endif
