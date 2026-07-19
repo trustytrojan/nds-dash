@@ -20,6 +20,9 @@
               gnumake
               autoconf
               automake
+              # for clangd:
+              compiledb
+              clang-tools
             ];
           };
         });

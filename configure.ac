@@ -8,6 +8,7 @@ m4_ifdef([AM_SILENT_RULES], [AM_SILENT_RULES(yes)])
 
 dnl Checks for programs.
 AC_PROG_CC
+AC_PROG_RANLIB
 AC_USE_SYSTEM_EXTENSIONS
 
 AC_MSG_CHECKING([for build system compiler])
