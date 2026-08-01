@@ -2,7 +2,8 @@ name: Build
 
 on:
   push:
-    branches: [main]
+    branches:
+      - master
     paths:
       - .github/workflows/*
       - src/**/*.c
