@@ -12,9 +12,15 @@ export CC="$WONDERFUL_TOOLCHAIN/toolchain/gcc-arm-none-eabi/bin/arm-none-eabi-gc
 # 3. Configure the project with the cross-compiler
 ./configure --host=arm-none-eabi --disable-lineno --disable-memfd-create --disable-tee
 
+if [ $CI ]; then
+	echo 'In CI; skipping compile_commands.json generation.'
+	exit 0
+fi
+
 # 4. Generate the compilation database while the paths are fresh
-echo "Generating compile_commands.json..."
+echo 'Generating compile_commands.json...'
 make clean
 make -n >make_dry_run.log
 compiledb -p make_dry_run.log
 rm make_dry_run.log
+echo 'compile_commands.json generated. You may need to run make to generate some headers.'
