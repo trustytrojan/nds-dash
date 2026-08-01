@@ -1,0 +1,40 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/*
+      - src/**/*.c
+      - src/**/*.h
+      - autogen.sh
+      - configure.sh
+      - configure.ac
+      - '**/Makefile.am'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: skylyrac/blocksds:slim-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Autotools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends autoconf automake libtool
+
+      - name: Configure
+        run: ./configure.sh
+
+      - name: Build
+        run: make -j
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: nds-dash
+          if-no-files-found: error
+          path: ./src/libdash.a
